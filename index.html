@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Windows 7 Dialog Prank</title>
+  <title>Gửi Na...</title>
   <style>
     :root {
       --page-bg: #e9edf2;
@@ -106,24 +106,22 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #fff5ab 0%, #ffd648 50%, #f0ad00 100%);
-      border: 1px solid #b98500;
+      background: radial-gradient(circle at 35% 30%, #fff0f0 0%, #ffc4c4 50%, #ff8a8a 100%);
+      border: 1px solid #d9534f;
       position: relative;
       margin-top: 2px;
-      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.45);
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.6);
     }
 
     .icon-wrap::before {
-      content: "!";
+      content: "❤️";
       position: absolute;
       inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #5e4200;
-      font-size: 24px;
-      font-weight: 700;
-      transform: translateY(-1px);
+      font-size: 16px;
+      transform: translateY(0px);
     }
 
     .message {
@@ -269,17 +267,17 @@
   <div class="stage" id="stage">
     <div class="dialog" id="dialog" role="dialog" aria-labelledby="title" aria-modal="false">
       <div class="titlebar" id="title">
-        <span>Microsoft Office Word</span>
+        <span>Windows Security Warning</span>
         <button class="close-btn" type="button" aria-label="Close">X</button>
       </div>
 
       <div class="content">
         <span class="icon-wrap" aria-hidden="true"></span>
         <div>
-          <p class="message">Do you want to save the changes to "EndNote Cwyw.dotm"?</p>
+          <p class="message">Hi Na, Hẹn hò với mình nha?</p>
           <div class="actions">
-            <button class="win-btn" id="yesBtn" type="button">Yes</button>
-            <button class="win-btn" id="noBtn" type="button">No</button>
+            <button class="win-btn" id="yesBtn" type="button">Đồng ý</button>
+            <button class="win-btn" id="noBtn" type="button">Không</button>
           </div>
         </div>
       </div>
@@ -287,8 +285,8 @@
 
     <div class="celebration" id="celebration" aria-live="polite">
       <canvas id="confettiCanvas"></canvas>
-      <h1 class="winner-text">Chúc Mừng Bạn</h1>
-      <div class="subtitle">Grand Prize Unlocked!</div>
+      <h1 class="winner-text">YEEESSS! 🎉</h1>
+      <div class="subtitle">Lịch hẹn đã được lưu. Mình qua đón bạn 7h cuối tuần này nha</div>
     </div>
   </div>
 
@@ -430,13 +428,28 @@
         startCelebration();
       }
 
+      function returnToDialog() {
+        confettiRunning = false;
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        celebration.classList.remove("show");
+        dialog.style.display = "block";
+        centerDialog();
+      }
+
       noBtn.addEventListener("click", function (event) {
         event.preventDefault();
         randomizeDialogPosition();
       });
 
+      noBtn.addEventListener("mouseenter", randomizeDialogPosition);
+
       closeBtn.addEventListener("click", randomizeDialogPosition);
       yesBtn.addEventListener("click", triggerSuccess);
+
+      celebration.addEventListener("dblclick", function (event) {
+        event.preventDefault();
+        returnToDialog();
+      });
 
       window.addEventListener("resize", function () {
         if (dialog.style.display !== "none") {
